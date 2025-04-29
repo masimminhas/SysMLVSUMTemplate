@@ -1,0 +1,6 @@
+import "http://vitruv.tools/methodologisttemplate/sysml" as sysml
+import "http://vitruv.tools/methodologisttemplate/raaml" as raaml
+
+reactions: sysml2raaml
+in reaction to changes in sysml
+execute actions in raaml

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
@@ -12,20 +12,68 @@
   </parent>
 
   <artifactId>tools.vitruv.methodologisttemplate.model</artifactId>
-
   <name>Model</name>
   <description />
+  <pluginRepositories>
+		<!-- the plugin is hosted in OpenNTF's Maven repository -->
+		<pluginRepository>
+			<id>artifactory.openntf.org</id>
+			<name>artifactory.openntf.org</name>
+			<url>https://artifactory.openntf.org/openntf</url>
+    </pluginRepository>
+	</pluginRepositories>
 
+<repositories>
+<repository>
+			<id>org.eclipse.p2.repo</id>   <!-- defines the groupId to be used below -->
+			<url>https://download.eclipse.org/oomph/archive/simrel/mdt-uml2.aggrcon/</url>
+			<layout>p2</layout>
+		</repository>
+
+ <repository>
+        <id>eclipse-releases</id>
+        <url>https://repo.eclipse.org/content/repositories/releases/</url>
+    </repository>
+ <repository>
+        <id>mvn-repo</id>
+        <url>https://mvnrepository.com/artifact/org.eclipse.uml2/org.eclipse.uml2.uml/5.0.1.v20140910-1354</url>
+    </repository>
+  </repositories>
   <build>
     <plugins>
-      <plugin>
+  <plugin>
+				<groupId>org.openntf.maven</groupId>
+				<artifactId>p2-layout-resolver</artifactId>
+				<version>1.7.0</version>
+				<extensions>true</extensions>
+			</plugin>
+  <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>build-helper-maven-plugin</artifactId>
-      </plugin>
-      <plugin>
+  </plugin>
+  <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
-      </plugin>
+</plugin>
+ <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>build-helper-maven-plugin</artifactId>
+            <version>3.2.0</version> <!-- or a compatible version -->
+            <executions>
+                <execution>
+                    <id>add-source</id>
+                    <phase>generate-sources</phase>
+                    <goals>
+                        <goal>add-source</goal>
+                    </goals>
+                    <configuration>
+                        <sources>
+                            <source>target/generated-sources/ecore</source>
+                        </sources>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
       <plugin>
         <artifactId>maven-jar-plugin</artifactId>
         <configuration>
@@ -36,15 +84,64 @@
       </plugin>
     </plugins>
   </build>
+<dependencies>
+  <!-- EMF Core -->
+  <dependency>
+    <groupId>org.eclipse.emf</groupId>
+    <artifactId>org.eclipse.emf.ecore</artifactId>
+    <version>2.10.2-v20150123-0348</version>
+  </dependency>
 
-  <dependencies>
+  <dependency>
+    <groupId>org.eclipse.emf</groupId>
+    <artifactId>org.eclipse.emf.common</artifactId>
+    <version>2.10.1-v20140901-1043</version>
+  </dependency>
+
+  <dependency>
+			<groupId>org.eclipse.p2.repo</groupId>   <!-- matches id of the repo above -->
+			<artifactId>ch.qos.logback.slf4j</artifactId>
+			<version>1.1.2.v20160301-0943</version>
+		</dependency>
+
+  <dependency>
+    <groupId>org.eclipse.emf</groupId>
+    <artifactId>org.eclipse.emf.ecore.xmi</artifactId>
+    <version>2.10.2-v20150123-0348</version>
+  </dependency>
+
+  <!-- UML2 Core -->
+<dependency>
+    <groupId>org.eclipse.uml2</groupId>
+    <artifactId>org.eclipse.uml2.uml</artifactId>
+    <version>5.0.1.v20140910-1354</version>
+</dependency>
+
+  <!-- EMF Mapping: ecore2xml -->
+  <dependency>
+    <groupId>org.eclipse.emf</groupId>
+    <artifactId>org.eclipse.emf.mapping.ecore2xml</artifactId>
+    <version>2.9.0</version>
+  </dependency>
+  <dependency>
+  <groupId>org.eclipse.emf</groupId>
+  <artifactId>org.eclipse.emf.mwe2.launch</artifactId>
+  <version>2.12.0</version>
+</dependency>
+<dependency>
+  <groupId>org.eclipse.emf</groupId>
+  <artifactId>org.eclipse.emf.codegen.ecore</artifactId>
+  <version>2.12.0</version>
+</dependency>
     <dependency>
-      <groupId>org.eclipse.emf</groupId>
-      <artifactId>org.eclipse.emf.common</artifactId>
+        <groupId>org.eclipse.emf</groupId>
+        <artifactId>org.eclipse.emf.codegen</artifactId>
+        <version>2.20.0</version> <!-- instead of 2.12.0 -->
     </dependency>
-    <dependency>
-      <groupId>org.eclipse.emf</groupId>
-      <artifactId>org.eclipse.emf.ecore</artifactId>
-    </dependency>
-  </dependencies>
+  <dependency>
+    <groupId>org.eclipse.emf</groupId>
+    <artifactId>org.eclipse.emf.ecore</artifactId>
+    <version>2.26.0</version> <!-- Use the appropriate version -->
+</dependency>
+</dependencies>
 </project>

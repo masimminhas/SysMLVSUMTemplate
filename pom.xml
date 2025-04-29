@@ -30,6 +30,9 @@
 
   <properties>
     <vitruv.version>3.1.2</vitruv.version>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    
   </properties>
 
   <dependencyManagement>
@@ -75,7 +78,11 @@
         <artifactId>tools.vitruv.framework.vsum</artifactId>
         <version>${vitruv.version}</version>
       </dependency>
-
+    <dependency>
+    <groupId>tools.vitruv</groupId>
+    <artifactId>framework</artifactId>
+    <version>1.0.0</version> <!-- Replace with the correct version -->
+</dependency>
       <!-- external dependencies-->
       <dependency>
         <groupId>org.eclipse.emf</groupId>
@@ -94,4 +101,5 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
+  
 </project>

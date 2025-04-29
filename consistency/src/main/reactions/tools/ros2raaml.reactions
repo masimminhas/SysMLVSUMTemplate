@@ -1,0 +1,11 @@
+import "http://vitruv.tools/methodologisttemplate/rosmm" as ros
+import "http://vitruv.tools/methodologisttemplate/raaml" as raaml
+
+reactions: ros2raaml
+in reaction to changes in ros
+execute actions in raaml
+
+// insert a System, which is the root element of model, into an instance of model
+// as a reaction, an element of type Root should be created, persisted relatively, 
+// and a correspondence should be added (see the called routine)
+
